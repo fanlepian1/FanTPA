@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&c유효하지 않은 언어입니다. 사용 가능: &e{languages}",
   "no_permission": "&c권한 없음.",
   "player_only": "&c플레이어만 사용 가능."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&a비행이 활성화되었습니다! &7&o더블 탭으로 &f&oSPACE &7&o를 눌러 비행합니다.",
+  "fly.disabled": "&c비행이 비활성화되었습니다.",
+  "fly.enabled_other": "&a{player} &a의 비행이 활성화되었습니다.",
+  "fly.disabled_other": "&a{player} &a의 비행이 비활성화되었습니다.",
+  "fly.notify_enabled": "&a{player} &a님이 비행을 활성화했습니다.",
+  "fly.notify_disabled": "&a{player} &a님이 비행을 비활성화했습니다.",
+  "fly.footer": "&b=========================================="
 }

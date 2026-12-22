@@ -1,5 +1,6 @@
 package cn.fancraft.fantpa.command;
 
+import cn.fancraft.fantpa.utils.PermissionManager;
 import cn.fancraft.fantpa.utils.PlayerManager;
 import cn.fancraft.fantpa.config.ConfigManager;
 import cn.fancraft.fantpa.config.ConfigData;
@@ -26,51 +27,23 @@ public class TpaCommands {
         if (cfg.tpahereEnabled) registerTpaCommand(dispatcher, "tpahere", TeleportRequest.Type.TPAHERE);
 
         dispatcher.register(Commands.literal("tpaccept")
-            .then(Commands.argument("player", StringArgumentType.word())
-                .suggests((ctx, builder) -> {
-                    String remaining = builder.getRemaining().toLowerCase();
-                    if (ctx.getSource().getPlayer() != null) {
-                        for (var e : TeleportHandler.getInstance().pendingRequests().entrySet())
-                            if (e.getValue().getTarget().getUUID().equals(ctx.getSource().getPlayer().getUUID())) {
-                                String name = e.getValue().getSender().getDisplayName().getString();
-                                if (name.toLowerCase().startsWith(remaining))
-                                    builder.suggest(name);
-                            }
-                    }
-                    return builder.buildFuture();
-                })
+            .requires(PermissionManager.require("fantpa.command.tpaccept", 0))
+            .then(Commands.argument("player", CommandArguments.WORD)
+                .suggests(CommandArguments.PENDING)
                 .executes(TpaCommands::executeTpAccept)));
 
         dispatcher.register(Commands.literal("tpdeny")
-            .then(Commands.argument("player", StringArgumentType.word())
-                .suggests((ctx, builder) -> {
-                    String remaining = builder.getRemaining().toLowerCase();
-                    if (ctx.getSource().getPlayer() != null) {
-                        for (var e : TeleportHandler.getInstance().pendingRequests().entrySet())
-                            if (e.getValue().getTarget().getUUID().equals(ctx.getSource().getPlayer().getUUID())) {
-                                String name = e.getValue().getSender().getDisplayName().getString();
-                                if (name.toLowerCase().startsWith(remaining))
-                                    builder.suggest(name);
-                            }
-                    }
-                    return builder.buildFuture();
-                })
+            .requires(PermissionManager.require("fantpa.command.tpdeny", 0))
+            .then(Commands.argument("player", CommandArguments.WORD)
+                .suggests(CommandArguments.PENDING)
                 .executes(TpaCommands::executeTpDeny)));
     }
 
     private static void registerTpaCommand(CommandDispatcher<CommandSourceStack> dispatcher, String name, TeleportRequest.Type type) {
         dispatcher.register(Commands.literal(name)
-            .requires(src -> true)
-            .then(Commands.argument("player", StringArgumentType.word())
-                .suggests((ctx, builder) -> {
-                    String remaining = builder.getRemaining().toLowerCase();
-                    for (var p : ctx.getSource().getServer().getPlayerList().getPlayers()) {
-                        String pname = p.getDisplayName().getString();
-                        if (pname.toLowerCase().startsWith(remaining))
-                            builder.suggest(pname);
-                    }
-                    return builder.buildFuture();
-                })
+            .requires(PermissionManager.require("fantpa.command." + name, 0))
+            .then(Commands.argument("player", CommandArguments.WORD)
+                .suggests(CommandArguments.ONLINE)
                 .executes(ctx -> executeTpa(ctx, type))));
     }
 

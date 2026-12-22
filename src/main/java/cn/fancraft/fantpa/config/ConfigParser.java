@@ -14,6 +14,7 @@ public class ConfigParser {
         d.homeEnabled = extractBool(content, "home.*?enabled", true);
         d.sethomeEnabled = extractBool(content, "sethome.*?enabled", true);
         d.delhomeEnabled = extractBool(content, "delhome.*?enabled", true);
+        d.flyEnabled = extractBool(content, "fly.*?enabled", true);
         return d;
     }
 
@@ -25,11 +26,12 @@ public class ConfigParser {
                 commands {
                     tpa { enabled = %s }  tpahere { enabled = %s }  back { enabled = %s }
                     home { enabled = %s }  sethome { enabled = %s }  delhome { enabled = %s }
+                    fly { enabled = %s }
                 }
             }
             """.formatted(c.teleportTimeout, c.teleportCooldown, c.teleportDelay,
                 c.defaultLanguage, c.tpaEnabled, c.tpahereEnabled,
-                c.backEnabled, c.homeEnabled, c.sethomeEnabled, c.delhomeEnabled);
+                c.backEnabled, c.homeEnabled, c.sethomeEnabled, c.delhomeEnabled, c.flyEnabled);
     }
 
     private static int extractInt(String content, String key, int def) {

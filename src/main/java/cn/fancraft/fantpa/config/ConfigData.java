@@ -13,4 +13,5 @@ public class ConfigData {
     public boolean homeEnabled = true;
     public boolean sethomeEnabled = true;
     public boolean delhomeEnabled = true;
+    public boolean flyEnabled = true;
 }

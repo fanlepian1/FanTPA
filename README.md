@@ -11,7 +11,7 @@ A powerful Minecraft Fabric teleportation mod that provides TPA, Home, Back and 
 ### Core Features
 - **Asynchronous Chunk Loading** - Advanced async chunk loading system ensures smooth teleportation without server lag
 - **Custom Language Support** - Full support for custom translations with 17+ built-in languages
-- **High Version Compatibility** - Supports Minecraft 26.1+
+- **High Version Compatibility** - Supports Minecraft 26.1–26.4.x
 
 ### TPA Teleportation System
 | Command | Description | Permission |
@@ -24,19 +24,22 @@ A powerful Minecraft Fabric teleportation mod that provides TPA, Home, Back and 
 ### Home System
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/home [name]` | Teleport to your home (default home if no name specified) | All players |
-| `/sethome [name]` | Set current location as home (default home if no name) | All players |
-| `/delhome <name>` | Delete specified home | All players |
+| `/home` | Teleport home or set home on first use | All players |
+| `/sethome` | Set your home here | All players |
+| `/delhome` | Delete your home | All players |
 
 ### Back Feature
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/back` | Return to last death or teleport location | All players |
+| `/back` | Return to your last death location | All players |
 
 ### Admin Commands
 | Command | Description | Permission |
 |---------|-------------|------------|
 | `/tpall` | Teleport all online players to your location | OP only |
+| `/fly [player]` | Toggle flight for yourself or a player | OP by default |
+
+LuckPerms is optional. Use `fantpa.command.fly` for flight and also `fantpa.command.fly.other` to toggle another player.
 
 ## Advanced Features
 
@@ -52,14 +55,14 @@ FanTPA implements an advanced asynchronous chunk loading mechanism that:
 - Support for adding custom language packs
 
 ### High Version Compatibility
-- Server version requirement: >= 26.1
-- Regular updates to support latest Minecraft versions
+- Server version requirement: 26.1–26.4.x
+- One JAR supports 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1.
 
 ## Installation
 
 ### Server Installation
-1. Ensure your server has **Fabric Loader** and **Fabric API** installed
-2. Place `FanTPA-x.x.x.jar` into the server's `mods` folder
+1. Install Java 25, Fabric Loader 0.20.1 or newer and Fabric API for your Minecraft version.
+2. Place `FanTPA-1.1.0.jar` into the server's `mods` folder
 3. Start the server, the mod will automatically generate config files
 
 ### Client Installation (Optional)
@@ -74,12 +77,12 @@ The mod will automatically generate a config file at `config/fantpa/fantpa.conf`
 
 ```hocon
 fantpa {
-    teleport { 
+    teleport {
         timeout = 30    # TPA request timeout in seconds
         cooldown = 5    # Teleport cooldown in seconds
         delay = 3       # Teleport delay in seconds
     }
-    language { 
+    language {
         default-language = "en_us"  # Default language setting
     }
     commands {
@@ -89,6 +92,7 @@ fantpa {
         home { enabled = true }     # Enable /home command
         sethome { enabled = true }  # Enable /sethome command
         delhome { enabled = true }  # Enable /delhome command
+        fly { enabled = true }
     }
 }
 ```
@@ -118,7 +122,7 @@ fantpa {
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/FanTPA.git
+git clone https://github.com/fanlepian1/FanTPA.git
 cd FanTPA
 ```
 
@@ -132,7 +136,7 @@ gradlew.bat build
 ```
 
 3. **Get the output**
-Built jar file will be located at `build/libs/FanTPA-1.0.0.jar`
+Built jar file will be located at `build/libs/FanTPA-1.1.0.jar`
 
 ### Development Commands
 
@@ -141,7 +145,6 @@ Built jar file will be located at `build/libs/FanTPA-1.0.0.jar`
 | `gradlew runClient` | Launch development client |
 | `gradlew runServer` | Launch development server |
 | `gradlew build` | Build the mod |
-| `gradlew sourcesJar` | Generate sources jar |
 
 ## Supported Languages
 
@@ -181,9 +184,9 @@ The mod provides rich events for other mods to listen:
 ## Technical Information
 
 - **Mod ID**: `fantpa`
-- **Version**: 1.0.0
-- **Minecraft Version**: 1.20.1+
-- **Server Version Requirement**: >= 26.1
+- **Version**: 1.1.0
+- **Minecraft Version**: 26.1–26.4.x
+- **Server Version Requirement**: 26.1–26.4.x
 - **Dependency**: Fabric API
 
 ## License

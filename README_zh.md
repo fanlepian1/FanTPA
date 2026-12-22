@@ -11,7 +11,7 @@
 ### 核心特性
 - **异步区块加载** - 先进的异步区块加载系统，确保传送过程流畅无卡顿
 - **自定义语言支持** - 完整支持自定义翻译，内置 17+ 种语言
-- **高版本兼容** - 支持 Minecraft 26.1+
+- **高版本兼容** - 支持 Minecraft 26.1–26.4.x
 
 ### TPA 传送系统
 | 指令 | 描述 | 权限 |
@@ -24,19 +24,22 @@
 ### 家系统
 | 指令 | 描述 | 权限 |
 |------|------|------|
-| `/home [家名]` | 传送到指定的家（不传家名则传送到默认家） | 所有玩家 |
-| `/sethome [家名]` | 设置当前位置为家（不传家名则设为默认家） | 所有玩家 |
-| `/delhome <家名>` | 删除指定的家 | 所有玩家 |
+| `/home` | 回家，首次使用时设置家 | 所有玩家 |
+| `/sethome` | 将当前位置设为家 | 所有玩家 |
+| `/delhome` | 删除家 | 所有玩家 |
 
 ### 返回功能
 | 指令 | 描述 | 权限 |
 |------|------|------|
-| `/back` | 返回最后一次死亡或传送前的位置 | 所有玩家 |
+| `/back` | 返回上次死亡的位置 | 所有玩家 |
 
 ### 管理员指令
 | 指令 | 描述 | 权限 |
 |------|------|------|
 | `/tpall` | 将所有在线玩家传送到自己位置 | OP 权限 |
+| `/fly [player]` | 切换自己或指定玩家的飞行权限 | 默认 OP |
+
+可选安装 LuckPerms。飞行权限节点为 `fantpa.command.fly`，为其他玩家切换还需要 `fantpa.command.fly.other`。
 
 ## 高级特性
 
@@ -52,14 +55,14 @@ FanTPA 实现了先进的异步区块加载机制：
 - 支持添加自定义语言包
 
 ### 高版本兼容
-- 服务器版本要求：>= 26.1
-- 定期更新以支持最新 Minecraft 版本
+- 服务器版本要求：26.1–26.4.x
+- 同一份 JAR 支持 26.1、26.1.1、26.1.2、26.2、26.3、26.4 和 26.4.1。
 
 ## 安装方法
 
 ### 服务器端安装
-1. 确保您的服务器已安装 **Fabric Loader** 和 **Fabric API**
-2. 将 `FanTPA-x.x.x.jar` 放入服务器的 `mods` 文件夹
+1. 安装 Java 25、Fabric Loader 0.20.1 或更高版本，以及与游戏版本匹配的 Fabric API。
+2. 将 `FanTPA-1.1.0.jar` 放入服务器的 `mods` 文件夹
 3. 启动服务器，模组会自动生成配置文件
 
 ### 客户端安装（可选）
@@ -74,12 +77,12 @@ FanTPA 实现了先进的异步区块加载机制：
 
 ```hocon
 fantpa {
-    teleport { 
+    teleport {
         timeout = 30    # TPA 请求超时时间（秒）
         cooldown = 5    # 传送冷却时间（秒）
         delay = 3       # 传送延迟时间（秒）
     }
-    language { 
+    language {
         default-language = "zh_cn"  # 默认语言设置
     }
     commands {
@@ -89,6 +92,7 @@ fantpa {
         home { enabled = true }     # 启用 /home 指令
         sethome { enabled = true }  # 启用 /sethome 指令
         delhome { enabled = true }  # 启用 /delhome 指令
+        fly { enabled = true }
     }
 }
 ```
@@ -118,7 +122,7 @@ fantpa {
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/yourusername/FanTPA.git
+git clone https://github.com/fanlepian1/FanTPA.git
 cd FanTPA
 ```
 
@@ -132,7 +136,7 @@ gradlew.bat build
 ```
 
 3. **获取构建产物**
-构建成功后，模组文件位于 `build/libs/FanTPA-1.0.0.jar`
+构建成功后，模组文件位于 `build/libs/FanTPA-1.1.0.jar`
 
 ### 开发命令
 
@@ -141,7 +145,6 @@ gradlew.bat build
 | `gradlew runClient` | 启动开发客户端 |
 | `gradlew runServer` | 启动开发服务器 |
 | `gradlew build` | 构建模组 |
-| `gradlew sourcesJar` | 生成源码 jar |
 
 ## 支持语言
 
@@ -181,9 +184,9 @@ gradlew.bat build
 ## 技术信息
 
 - **Mod ID**: `fantpa`
-- **版本**: 1.0.0
-- **Minecraft 版本**: 1.20.1+
-- **服务器版本要求**: >= 26.1
+- **版本**: 1.1.0
+- **Minecraft 版本**: 26.1–26.4.x
+- **服务器版本要求**: 26.1–26.4.x
 - **依赖**: Fabric API
 
 ## 许可证

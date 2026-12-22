@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&c無效的語言。可用: &e{languages}",
   "no_permission": "&c沒有權限。",
   "player_only": "&c僅限玩家使用。"
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&a飛行已啟用！&7&o雙擊 &f&o空格鍵 &7&o來飛行。",
+  "fly.disabled": "&c飛行已禁用。",
+  "fly.enabled_other": "&a已為 &e{player} &a啟用飛行。",
+  "fly.disabled_other": "&c已為 &e{player} &c禁用飛行。",
+  "fly.notify_enabled": "&a你的飛行已被 &e{player} &a啟用。",
+  "fly.notify_disabled": "&c你的飛行已被 &e{player} &c禁用。",
+  "fly.footer": "&b=========================================="
 }

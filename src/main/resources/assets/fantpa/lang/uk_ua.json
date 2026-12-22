@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cНевірна мова. Доступні: &e{languages}",
   "no_permission": "&cНемає дозволу.",
   "player_only": "&cТільки для гравців."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aПідліток увімкнено! &7&oДвічі натисніть &f&oПРОБІЛ &7&окотити.",
+  "fly.disabled": "&aПідліток вимкнено.",
+  "fly.enabled_other": "&aПідліток увімкнено для &e{player}&a.",
+  "fly.disabled_other": "&aПідліток вимкнено для &e{player}&a.",
+  "fly.notify_enabled": "&aВаш підліток був увімкнено гравцем &e{player}&a.",
+  "fly.notify_disabled": "&cВаш підліток був вимкнено гравцем &e{player}&c.",
+  "fly.footer": "&b=========================================="
 }

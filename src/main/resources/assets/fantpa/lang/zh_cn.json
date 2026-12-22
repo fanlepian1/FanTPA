@@ -49,5 +49,14 @@
   "fantpa.language.set": "&a语言已设置为 &e{language}&a。",
   "fantpa.language.invalid": "&c无效的语言。可用: &e{languages}",
   "no_permission": "&c没有权限。",
-  "player_only": "&c仅限玩家使用。"
+  "player_only": "&c仅限玩家使用。",
+
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&a飞行已启用！&7&o双击 &f&o空格键 &7&o来飞行。",
+  "fly.disabled": "&c飞行已禁用。",
+  "fly.enabled_other": "&a已为 &e{player} &a启用飞行。",
+  "fly.disabled_other": "&c已为 &e{player} &c禁用飞行。",
+  "fly.notify_enabled": "&a你的飞行已被 &e{player} &a启用。",
+  "fly.notify_disabled": "&c你的飞行已被 &e{player} &c禁用。",
+  "fly.footer": "&b=========================================="
 }

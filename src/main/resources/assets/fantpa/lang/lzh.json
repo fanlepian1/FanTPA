@@ -58,4 +58,13 @@
 
   "no_permission": "&c無權。",
   "player_only": "&c僅玩家可用。"
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&a飛起矣！&7&o再按 &f&o空格 &7&owe soar。",
+  "fly.disabled": "&a停飛矣。",
+  "fly.enabled_other": "&a已為 &e{player} &a開飛。",
+  "fly.disabled_other": "&a已為 &e{player} &a閉飛。",
+  "fly.notify_enabled": "&a君之飛乃為 &e{player} &a所開。",
+  "fly.notify_disabled": "&c君之飛乃為 &e{player} &c所閉。",
+  "fly.footer": "&b=========================================="
 }

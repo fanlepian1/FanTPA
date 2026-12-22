@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cНеверный язык. Доступные: &e{languages}",
   "no_permission": "&cНет прав.",
   "player_only": "&cТолько для игроков."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aПолёт включён! &7&oДвойное нажатие &f&oПРОБЕЛ &7&окинет полёт.",
+  "fly.disabled": "&cПолёт выключен.",
+  "fly.enabled_other": "&aПолёт включён для &e{player}&a.",
+  "fly.disabled_other": "&cПолёт выключен для &e{player}&a.",
+  "fly.notify_enabled": "&aВаш полёт был включён &e{player}&a.",
+  "fly.notify_disabled": "&cВаш полёт был выключен &e{player}&c.",
+  "fly.footer": "&b=========================================="
 }

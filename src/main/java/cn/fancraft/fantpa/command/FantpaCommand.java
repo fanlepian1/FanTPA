@@ -1,8 +1,8 @@
 package cn.fancraft.fantpa.command;
 
 import cn.fancraft.fantpa.Fantpa;
+import cn.fancraft.fantpa.utils.PermissionManager;
 import cn.fancraft.fantpa.utils.PlayerDataManager;
-import cn.fancraft.fantpa.utils.PlayerManager;
 import cn.fancraft.fantpa.config.ConfigManager;
 import cn.fancraft.fantpa.config.ConfigData;
 import cn.fancraft.fantpa.lang.LangManager;
@@ -24,33 +24,33 @@ public class FantpaCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var root = Commands.literal("fantpa");
 
-        var reload = Commands.literal("reload").requires(FantpaCommand::isOP).executes(FantpaCommand::executeReload);
-        var version = Commands.literal("version").requires(FantpaCommand::isOP).executes(FantpaCommand::executeVersion);
-        var save = Commands.literal("save").requires(FantpaCommand::isOP).executes(FantpaCommand::executeSave);
-        var set = Commands.literal("set").requires(FantpaCommand::isOP)
-            .then(Commands.argument("key", StringArgumentType.word())
-                .suggests((ctx, b) -> { b.suggest("timeout"); b.suggest("cooldown"); b.suggest("delay"); return b.buildFuture(); })
-                .then(Commands.argument("value", IntegerArgumentType.integer(1))
+        var reload = Commands.literal("reload")
+                .requires(PermissionManager.require("fantpa.command.fantpa.reload", 2))
+                .executes(FantpaCommand::executeReload);
+        var version = Commands.literal("version")
+                .requires(PermissionManager.require("fantpa.command.fantpa.version", 2))
+                .executes(FantpaCommand::executeVersion);
+        var save = Commands.literal("save")
+                .requires(PermissionManager.require("fantpa.command.fantpa.save", 2))
+                .executes(FantpaCommand::executeSave);
+        var set = Commands.literal("set")
+                .requires(PermissionManager.require("fantpa.command.fantpa.set", 2))
+            .then(Commands.argument("key", CommandArguments.WORD)
+                .suggests(CommandArguments.suggest((server, sender, b) -> { b.suggest("timeout"); b.suggest("cooldown"); b.suggest("delay"); }))
+                .then(Commands.argument("value", CommandArguments.POSITIVE_INT)
                     .executes(FantpaCommand::executeSet)));
 
         var language = Commands.literal("language")
-            .then(Commands.argument("lang", StringArgumentType.word())
-                .suggests((ctx, b) -> {
+                .requires(PermissionManager.require("fantpa.command.fantpa.language", 0))
+            .then(Commands.argument("lang", CommandArguments.WORD)
+                .suggests(CommandArguments.suggest((server, sender, b) -> {
                     for (String locale : LangManager.getInstance().getAvailableLocales())
                         b.suggest(locale);
-                    return b.buildFuture();
-                })
+               }))
                 .executes(FantpaCommand::executeLanguage));
 
         root.then(reload).then(version).then(save).then(set).then(language);
         dispatcher.register(root);
-    }
-
-    private static boolean isOP(CommandSourceStack src) {
-        try {
-            var p = src.getPlayer();
-            return p != null && PlayerManager.isPlayerOP(p.getDisplayName().getString());
-        } catch (Exception ignored) { return false; }
     }
 
     // ---- Admin commands ----

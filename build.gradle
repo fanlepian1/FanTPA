@@ -26,6 +26,10 @@ repositories {
         name = 'ParchmentMC'
         url = 'https://maven.parchmentmc.org'
     }
+    maven {
+        name = 'LuckPerms'
+        url = 'https://repo.lucko.me/'
+    }
 }
 
 dependencies {
@@ -37,17 +41,20 @@ dependencies {
 
     // JSON Processing
     implementation libs.gson
+
+    // LuckPerms (soft dependency - compileOnly)
+    compileOnly libs.luckpermsApi
 }
 
 processResources {
     inputs.property "version", project.version
-    inputs.property "minecraft_version", libs.versions.minecraft.get()
+    inputs.property "minecraft_version", project.minecraft_range
     inputs.property "loader_version", libs.versions.fabricLoader.get()
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
-                "minecraft_version": libs.versions.minecraft.get(),
+                "minecraft_version": project.minecraft_range,
                 "loader_version": libs.versions.fabricLoader.get()
     }
 }
@@ -69,14 +76,10 @@ java {
     if (JavaVersion.current() < javaVersion) {
         toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
     }
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-    // if it is present.
-    // If you remove this line, sources will not be generated.
-    withSourcesJar()
 }
 
 jar {
-    from("LICENSE") {
+    from("LICENSE.txt") {
         rename { "${it}_${project.archives_base_name}" }
     }
 }

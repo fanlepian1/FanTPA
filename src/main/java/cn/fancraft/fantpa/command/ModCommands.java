@@ -13,6 +13,7 @@ public class ModCommands {
             BackCommand.register(dispatcher);
             AdminCommands.register(dispatcher);
             FantpaCommand.register(dispatcher);
+            FlyCommands.register(dispatcher);
         });
     }
 }

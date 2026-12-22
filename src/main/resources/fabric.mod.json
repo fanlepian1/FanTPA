@@ -3,11 +3,14 @@
   "id": "fantpa",
   "version": "${version}",
   "name": "FanTPA",
-  "description": "",
-  "authors": [],
-  "contact": {},
+  "description": "Teleport requests, home, back and flight commands for Fabric.",
+  "authors": [
+    "FanLepian"
+  ],
+  "contact": {
+    "sources": "https://github.com/fanlepian1/FanTPA"
+  },
   "license": "MIT",
-  "icon": "assets/fantpa/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -17,6 +20,13 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": ">=${minecraft_version}"
-  }
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
+  },
+  "suggests": {
+    "luckperms": "*"
+  },
+  "mixins": [
+    "fantpa.mixins.json"
+  ]
 }

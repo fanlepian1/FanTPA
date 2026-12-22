@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cNgon ngu khong hop le. Co san: &e{languages}",
   "no_permission": "&cKhong co quyen.",
   "player_only": "&cChi danh cho nguoi choi."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aĐã bật bay! &7&oNhấn đúp &f&oSPACE &7&obay.",
+  "fly.disabled": "&aĐã tắt bay.",
+  "fly.enabled_other": "&aĐã bật bay cho &e{player}&a.",
+  "fly.disabled_other": "&aĐã tắt bay cho &e{player}&a.",
+  "fly.notify_enabled": "&aHệ thống bay đã được &e{player}&a bật lên.",
+  "fly.notify_disabled": "&aHệ thống bay đã được &e{player}&a tắt xuống.",
+  "fly.footer": "&b=========================================="
 }

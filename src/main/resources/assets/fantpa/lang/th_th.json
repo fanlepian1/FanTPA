@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cภาษาไมถูกตอง มีใหใช: &e{languages}",
   "no_permission": "&cไมมีสิทธิ์",
   "player_only": "&cสำหรับผูเลนเทานั้น"
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aเปิดการบินแลว! &7&oกดครั้งที่สอง &f&oเพื่อบิน &7&oSPACE",
+  "fly.disabled": "&cปิดการบินแลว",
+  "fly.enabled_other": "&aเปิดการบินให้ &e{player}&a แลว",
+  "fly.disabled_other": "&cปิดการบินให้ &e{player}&a แลว",
+  "fly.notify_enabled": "&aการบินของคุณถูกเปิดโดย &e{player}&a",
+  "fly.notify_disabled": "&cการบินของคุณถูกปิดโดย &e{player}&c",
+  "fly.footer": "&b=========================================="
 }

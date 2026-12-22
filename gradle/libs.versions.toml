@@ -1,14 +1,17 @@
 [versions]
 # Minecraft and Fabric Versions
-minecraft = "26.1"
-fabricLoader = "0.18.6"
-fabricApi = "0.144.0+26.1"
+minecraft = "26.4.1"
+fabricLoader = "0.20.1"
+fabricApi = "0.170.0+26.4.1"
 
 # Plugin Versions
-fabricLoom = "1.16-SNAPSHOT"
+fabricLoom = "1.20.2"
 
 # JSON Processing
 gson = "2.11.0"
+
+# LuckPerms
+luckperms = "5.4"
 
 [libraries]
 # Minecraft
@@ -20,6 +23,9 @@ fabricApi = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.re
 
 # JSON Processing
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+
+# LuckPerms
+luckpermsApi = { group = "net.luckperms", name = "api", version.ref = "luckperms" }
 
 [plugins]
 fabricLoom = { id = "net.fabricmc.fabric-loom", version.ref = "fabricLoom" }

@@ -2,6 +2,7 @@ package cn.fancraft.fantpa.command;
 
 import cn.fancraft.fantpa.config.ConfigManager;
 import cn.fancraft.fantpa.teleport.TeleportHandler;
+import cn.fancraft.fantpa.utils.PermissionManager;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -17,7 +18,7 @@ public class BackCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         if (ConfigManager.getInstance().getConfig().backEnabled) {
             dispatcher.register(Commands.literal("back")
-                .requires(src -> src.getPlayer() != null)
+                .requires(PermissionManager.require("fantpa.command.back", 0))
                 .executes(BackCommand::executeBack));
         }
     }

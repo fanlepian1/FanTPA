@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&c無効な言語です。利用可能: &e{languages}",
   "no_permission": "&c権限がありません。",
   "player_only": "&cプレイヤーのみ。"
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&a飛行が有効になりました！&7&oダブルタップで &f&oSPACE &7&oを押して飛行します。",
+  "fly.disabled": "&c飛行が無効になりました。",
+  "fly.enabled_other": "&a{player} &aの飛行が有効になりました。",
+  "fly.disabled_other": "&a{player} &aの飛行が無効になりました。",
+  "fly.notify_enabled": "&a{player} &aによって飛行が有効になりました。",
+  "fly.notify_disabled": "&c{player} &cによって飛行が無効になりました。",
+  "fly.footer": "&b=========================================="
 }

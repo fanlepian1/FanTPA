@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cLangue invalide. Disponibles: &e{languages}",
   "no_permission": "&cPermission insuffisante.",
   "player_only": "&cJoueurs uniquement."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aVol activé! &7&oDouble-tap sur &f&oEspace &7&opour voler.",
+  "fly.disabled": "&cVol désactivé.",
+  "fly.enabled_other": "&aVol activé pour &e{player}&a.",
+  "fly.disabled_other": "&cVol désactivé pour &e{player}&a.",
+  "fly.notify_enabled": "&aVotre vol a été activé par &e{player}&a.",
+  "fly.notify_disabled": "&cVotre vol a été désactivé par &e{player}&c.",
+  "fly.footer": "&b=========================================="
 }

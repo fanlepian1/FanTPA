@@ -50,4 +50,13 @@
   "fantpa.language.invalid": "&cGecersiz dil. Kullanilabilir: &e{languages}",
   "no_permission": "&cYetkin yok.",
   "player_only": "&cSadece oyuncular."
+,
+  "fly.header": "&b==========================================",
+  "fly.enabled": "&aUçuş açıldı! &7&oSPACE tuşuna &f&oyekleyerek &7&ouçabilirsiniz.",
+  "fly.disabled": "&cUçuş kapatıldı.",
+  "fly.enabled_other": "&a&e{player}&a için uçuş açıldı.",
+  "fly.disabled_other": "&a&e{player}&a için uçuş kapatıldı.",
+  "fly.notify_enabled": "&aUçuşunuzu &e{player}&a açtı.",
+  "fly.notify_disabled": "&cUçuşunuzu &e{player}&a kapattı.",
+  "fly.footer": "&b=========================================="
 }

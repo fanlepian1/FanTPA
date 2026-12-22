@@ -3,6 +3,7 @@ package cn.fancraft.fantpa.command;
 import cn.fancraft.fantpa.config.ConfigManager;
 import cn.fancraft.fantpa.config.ConfigData;
 import cn.fancraft.fantpa.teleport.TeleportHandler;
+import cn.fancraft.fantpa.utils.PermissionManager;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -20,17 +21,17 @@ public class HomeCommands {
 
         if (cfg.homeEnabled)
             dispatcher.register(Commands.literal("home")
-                .requires(src -> src.getPlayer() != null)
+                .requires(PermissionManager.require("fantpa.command.home", 0))
                 .executes(HomeCommands::goHome));
 
         if (cfg.sethomeEnabled)
             dispatcher.register(Commands.literal("sethome")
-                .requires(src -> src.getPlayer() != null)
+                .requires(PermissionManager.require("fantpa.command.sethome", 0))
                 .executes(HomeCommands::setHome));
 
         if (cfg.delhomeEnabled)
             dispatcher.register(Commands.literal("delhome")
-                .requires(src -> src.getPlayer() != null)
+                .requires(PermissionManager.require("fantpa.command.delhome", 0))
                 .executes(HomeCommands::deleteHome));
     }
 
