@@ -73,6 +73,7 @@ jobs:
           jq -n --arg version "$version" --arg name "$name" '{
             name: ($name + " " + $version), version_number: $version,
             version_type: "release", loaders: ["fabric"],
+            environment: "server_only",
             game_versions: ["26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],
             dependencies: [{project_id:"P7dR8mSH",dependency_type:"required"}],
             featured: false, file_parts: ["jar"], primary_file: "jar"
