@@ -1,0 +1,118 @@
+name: Fabric release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: {} # build and validate only
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: bash gradlew --no-daemon build
+      - name: Validate release JAR
+        run: |
+          set -euo pipefail
+          jars=(build/libs/*.jar)
+          [[ ${#jars[@]} == 1 ]]
+          jar=${jars[0]}
+          unzip -p "$jar" fabric.mod.json > "$RUNNER_TEMP/mod.json"
+          version=$(jq -er '.version' "$RUNNER_TEMP/mod.json")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$GITHUB_REF_NAME" == "v$version" ]]
+          name=${GITHUB_REPOSITORY#*/}
+          jq -e --arg id "${name,,}" '.id == $id and (.depends | has("fabric-api"))' "$RUNNER_TEMP/mod.json"
+          mkdir dist
+          cp "$jar" "dist/$name-$version.jar"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: mod
+          path: dist/*.jar
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: mod
+          path: dist
+      - name: Prepare release and check credentials
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$MODRINTH_TOKEN" =~ ^mrp_[a-zA-Z0-9]+$ ]]
+          jar=$(echo dist/*.jar)
+          version=$(unzip -p "$jar" fabric.mod.json | jq -er '.version')
+          name=${GITHUB_REPOSITORY#*/}
+          [[ "$jar" == "dist/$name-$version.jar" ]]
+          echo "JAR=$jar" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          jq -n --arg version "$version" --arg name "$name" '{
+            name: ($name + " " + $version), version_number: $version,
+            version_type: "release", loaders: ["fabric"],
+            game_versions: ["26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],
+            dependencies: [{project_id:"P7dR8mSH",dependency_type:"required"}],
+            featured: false, file_parts: ["jar"], primary_file: "jar"
+          }' > version.json
+          sha512sum "$jar"
+      - name: Publish GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Resume a partial release using the exact bytes already on GitHub.
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "${JAR##*/}" -D dist --clobber
+          else
+            gh release create "$tag" "$JAR" -R "$GITHUB_REPOSITORY" --verify-tag \
+              --title "${GITHUB_REPOSITORY#*/} $VERSION" --generate-notes
+          fi
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+      - name: Publish identical JAR to Modrinth
+        if: github.event_name == 'push'
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          api=https://api.modrinth.com/v2
+          request=(curl --fail-with-body -sS -A "$GITHUB_REPOSITORY (GitHub Actions)")
+          # Resolve the stable project ID from our first multi-version release.
+          project=$("${request[@]}" "$api/version/sVXg3YvE" | jq -er '.project_id')
+          [[ "$project" =~ ^[a-zA-Z0-9]+$ ]]
+          hash=$(sha512sum "$JAR" | cut -d' ' -f1)
+          "${request[@]}" "$api/project/$project/version" > existing.json
+          if jq -e --arg v "$VERSION" 'any(.[]; .version_number == $v)' existing.json; then
+            jq -e --arg v "$VERSION" --arg h "$hash" \
+              'any(.[]; .version_number == $v and any(.files[]; .hashes.sha512 == $h))' existing.json
+            exit 0
+          fi
+          data=$(jq -c --arg id "$project" --rawfile notes notes.md \
+            '. + {project_id:$id, changelog:$notes}' version.json)
+          "${request[@]}" -H "Authorization: $MODRINTH_TOKEN" \
+            --form-string "data=$data" -F "jar=@$JAR" "$api/version" > result.json
+          jq -e --arg h "$hash" 'any(.files[]; .hashes.sha512 == $h)' result.json
